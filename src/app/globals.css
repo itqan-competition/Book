@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "El Messiri", "Cairo", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+    @apply dark:bg-night dark:text-paper;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-coral/25 text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-coral;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Signature element: a physical appointment ticket. Every card that
+     represents a slot, a booking, or a confirmation is built on this
+     shape — rounded body, torn/notched waist, dashed tear-line. */
+  .ticket-card {
+    @apply relative overflow-visible rounded-[28px] border border-ink/10 bg-white shadow-ticket;
+    @apply dark:border-white/10 dark:bg-night-card;
+  }
+
+  .ticket-notch {
+    @apply pointer-events-none absolute top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-paper;
+    @apply dark:bg-night;
+  }
+  .ticket-notch--start {
+    @apply -start-3;
+  }
+  .ticket-notch--end {
+    @apply -end-3;
+  }
+
+  .ticket-divider {
+    @apply relative border-t border-dashed border-ink/15 dark:border-white/15;
+  }
+
+  .glass-card {
+    @apply rounded-3xl border border-ink/10 bg-white/80 shadow-premium backdrop-blur-xl;
+    @apply dark:border-white/10 dark:bg-white/[0.04];
+  }
+
+  .stat-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-teal/20 bg-teal/5 px-3 py-1 text-xs font-semibold text-teal;
+    @apply dark:border-teal-light/30 dark:bg-teal-light/10 dark:text-teal-light;
+  }
+}
+
